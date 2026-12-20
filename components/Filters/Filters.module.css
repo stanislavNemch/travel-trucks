@@ -90,6 +90,8 @@
   justify-content: center;
   width: 110px; /* Approximate width */
   height: 95px;
+  padding: 0;
+  color: inherit;
   border: 1px solid rgba(16, 24, 40, 0.2);
   border-radius: 10px;
   cursor: pointer;
@@ -97,7 +99,9 @@
 }
 
 .checkboxLabel:hover,
-.radioLabel:hover {
+.radioLabel:hover,
+.checkboxLabel:has(:focus-visible),
+.radioLabel:focus-visible {
   border-color: var(--color-button);
 }
 

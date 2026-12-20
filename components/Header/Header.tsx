@@ -4,15 +4,15 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import clsx from "clsx";
 import { Icon } from "../Icon/Icon";
 import styles from "./Header.module.css";
-import clsx from "clsx";
 
 export const Header = () => {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
+  const toggleMenu = () => setIsMenuOpen((prev) => !prev);
   const closeMenu = () => setIsMenuOpen(false);
 
   return (
@@ -29,11 +29,13 @@ export const Header = () => {
         </Link>
 
         <button
+          type="button"
           className={styles.burger}
           onClick={toggleMenu}
           aria-label="Toggle menu"
+          aria-expanded={isMenuOpen}
         >
-          <Icon id="menu" className={styles.burgerIcon} />
+          <Icon id="menu" aria-hidden="true" className={styles.burgerIcon} />
         </button>
 
         <nav className={clsx(styles.nav, isMenuOpen && styles.navOpen)}>
@@ -43,7 +45,7 @@ export const Header = () => {
                 href="/"
                 className={clsx(
                   styles.navLink,
-                  pathname === "/" && styles.active
+                  pathname === "/" && styles.active,
                 )}
                 onClick={closeMenu}
               >
@@ -55,11 +57,23 @@ export const Header = () => {
                 href="/catalog"
                 className={clsx(
                   styles.navLink,
-                  pathname === "/catalog" && styles.active
+                  pathname.startsWith("/catalog") && styles.active,
                 )}
                 onClick={closeMenu}
               >
                 Catalog
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/login"
+                className={clsx(
+                  styles.navLink,
+                  pathname === "/login" && styles.active,
+                )}
+                onClick={closeMenu}
+              >
+                Login
               </Link>
             </li>
           </ul>

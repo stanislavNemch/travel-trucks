@@ -1,14 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
-import { Camper } from "@/types";
+import clsx from "clsx";
+import type { Camper } from "@/types";
 import { Gallery } from "../Gallery/Gallery";
 import { Features } from "../Features/Features";
 import { Reviews } from "../Reviews/Reviews";
 import { BookingForm } from "../BookingForm/BookingForm";
 import { Icon } from "../Icon/Icon";
 import styles from "@/app/catalog/[id]/page.module.css";
-import clsx from "clsx";
 
 interface CamperDetailsProps {
   camper: Camper;
@@ -16,8 +16,9 @@ interface CamperDetailsProps {
 
 export const CamperDetails: React.FC<CamperDetailsProps> = ({ camper }) => {
   const [activeTab, setActiveTab] = useState<"features" | "reviews">(
-    "features"
+    "features",
   );
+  const reviews = camper.reviews ?? [];
 
   return (
     <div className={`container ${styles.container}`}>
@@ -25,37 +26,43 @@ export const CamperDetails: React.FC<CamperDetailsProps> = ({ camper }) => {
         <h1 className={styles.title}>{camper.name}</h1>
         <div className={styles.ratingLocation}>
           <div className={styles.rating}>
-            <Icon id="star" className={styles.starIcon} />
+            <Icon id="star" aria-hidden="true" className={styles.starIcon} />
             <span className={styles.ratingText}>
-              {camper.rating} ({camper.reviews.length} Reviews)
+              {camper.rating} ({reviews.length} Reviews)
             </span>
           </div>
           <div className={styles.location}>
-            <Icon id="map-16" className={styles.mapIcon} />
+            <Icon id="map-16" aria-hidden="true" className={styles.mapIcon} />
             {camper.location}
           </div>
         </div>
         <div className={styles.price}>€{camper.price.toFixed(2)}</div>
       </div>
 
-      <Gallery items={camper.gallery} />
+      <Gallery items={camper.gallery ?? []} />
 
       <p className={styles.description}>{camper.description}</p>
 
-      <div className={styles.tabs}>
+      <div className={styles.tabs} role="tablist" aria-label="Camper details">
         <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "features"}
           className={clsx(
             styles.tab,
-            activeTab === "features" && styles.activeTab
+            activeTab === "features" && styles.activeTab,
           )}
           onClick={() => setActiveTab("features")}
         >
           Features
         </button>
         <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "reviews"}
           className={clsx(
             styles.tab,
-            activeTab === "reviews" && styles.activeTab
+            activeTab === "reviews" && styles.activeTab,
           )}
           onClick={() => setActiveTab("reviews")}
         >
@@ -64,11 +71,11 @@ export const CamperDetails: React.FC<CamperDetailsProps> = ({ camper }) => {
       </div>
 
       <div className={styles.contentWrapper}>
-        <div className={styles.leftColumn}>
+        <div className={styles.leftColumn} role="tabpanel">
           {activeTab === "features" ? (
             <Features camper={camper} />
           ) : (
-            <Reviews reviews={camper.reviews} />
+            <Reviews reviews={reviews} />
           )}
         </div>
         <div className={styles.rightColumn}>

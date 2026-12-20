@@ -1,0 +1,115 @@
+.registerPage {
+  min-height: calc(100vh - 64px);
+  padding: 80px 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.registerSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+.title {
+  font-weight: 600;
+  font-size: 48px;
+  line-height: 1.2;
+  margin: 0;
+}
+
+@media screen and (max-width: 767px) {
+  .title {
+    font-size: 32px;
+  }
+}
+
+.subtitle {
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.33333;
+  margin: 0;
+}
+
+@media screen and (max-width: 767px) {
+  .subtitle {
+    font-size: 18px;
+  }
+}
+
+.success {
+  color: #4caf50;
+  font-size: 16px;
+  margin: 0;
+}
+
+.form {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #333;
+}
+
+.input {
+  padding: 12px 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  line-height: 1.5;
+  transition: border-color 0.2s ease;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #4a90e2;
+}
+
+.inputError {
+  border-color: #ff4d4d;
+}
+
+.errorMessage {
+  color: #ff4d4d;
+  font-size: 14px;
+  margin: 0;
+}
+
+.formActions {
+  display: flex;
+  justify-content: center;
+}
+
+.link {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #666;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.link:hover {
+  color: #4a90e2;
+}
+
+.submitButton {
+  width: 100%;
+}
